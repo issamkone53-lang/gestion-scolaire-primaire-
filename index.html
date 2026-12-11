@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Écolia — Gestion scolaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Écolia, accueil">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5 16 4l11 4.5v14L16 28 5 22.5v-14Z" fill="currentColor" opacity=".18"/><path d="m6 9 10 4 10-4M16 13v13M6 9v13l10 5 10-5V9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 7 10 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">écolia<span>.</span><small>ESPACE ÉCOLE</small></span>
+        </a>
+
+        <div class="school-switcher">
+          <span class="school-avatar">LP</span>
+          <span class="school-info"><strong>Les Petits Pionniers</strong><small>École primaire</small></span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <p class="nav-caption">MENU PRINCIPAL</p>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <button class="nav-link active" data-page="dashboard">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="3.5" rx="1.2"/><rect x="11.5" y="9.5" width="5.5" height="7.5" rx="1.2"/><rect x="3" y="11" width="5.5" height="6" rx="1.2"/></svg>
+            <span>Vue d’ensemble</span>
+          </button>
+          <button class="nav-link" data-page="travaux">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5z"/><path d="M12 3.5v3h3M7.5 10h5M7.5 13h5"/></svg>
+            <span>Travaux reçus</span>
+            <span class="nav-count" id="nav-pending">0</span>
+          </button>
+          <button class="nav-link" data-page="enseignants">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="3"/><path d="M2.5 16v-1a4.5 4.5 0 0 1 9 0v1zM13 4.5a3 3 0 0 1 0 5.8M14 12a4 4 0 0 1 3.5 4"/></svg>
+            <span>Enseignants</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon">✦</span>
+            <strong>Besoin d’un coup de main&nbsp;?</strong>
+            <p>Consultez le guide de prise en main d’Écolia.</p>
+            <a href="mailto:support@ecolia.example">Voir le guide <span>→</span></a>
+          </div>
+          <button class="profile-button" id="profile-button">
+            <span class="profile-avatar">AM</span>
+            <span class="profile-info"><strong>Admin Marie</strong><small>Administratrice</small></span>
+            <svg class="more-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="16" cy="10" r="1.2"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Ouvrir le menu">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="breadcrumb"><span>École primaire</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Vue d’ensemble</strong></div>
+          <div class="topbar-actions">
+            <span class="date-label" id="today-label"></span>
+            <button class="icon-button notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.2h15c0-1.2-2-1.2-2-7.2ZM8 17h4"/></svg>
+              <i></i>
+            </button>
+            <button class="top-avatar" aria-label="Profil de Admin Marie">AM</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-view active" id="page-dashboard">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow"><span id="welcome-date"></span><span class="eyebrow-dot"></span> BONJOUR MARIE</p>
+                <h1>Votre école en un coup d’œil <span class="wave">✦</span></h1>
+                <p class="heading-subtitle">Voici ce qui se passe dans votre école aujourd’hui.</p>
+              </div>
+              <button class="primary-button" data-open-modal>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+                Ajouter un travail
+              </button>
+            </div>
+
+            <div class="stat-grid" id="dashboard-stats"></div>
+
+            <div class="dashboard-grid">
+              <section class="panel submissions-panel">
+                <div class="panel-header">
+                  <div><h2>Travaux récents</h2><p>Les dernières activités de vos enseignants</p></div>
+                  <button class="text-button" data-page-link="travaux">Tout voir <span>→</span></button>
+                </div>
+                <div class="recent-list" id="recent-list"></div>
+              </section>
+
+              <section class="panel teachers-panel">
+                <div class="panel-header">
+                  <div><h2>Vos enseignants</h2><p>Votre équipe pédagogique</p></div>
+                  <button class="text-button" data-page-link="enseignants">Voir l’équipe <span>→</span></button>
+                </div>
+                <div class="teacher-summary" id="teacher-summary"></div>
+                <div class="teacher-panel-footer"><span><span class="online-dot"></span> 12 enseignants actifs</span><button class="text-button" data-page-link="enseignants">Gérer l’équipe <span>→</span></button></div>
+              </section>
+            </div>
+            <p class="footer-note">Une petite attention fait une grande différence dans une journée d’école. <span>✿</span></p>
+          </section>
+
+          <section class="page-view" id="page-travaux">
+            <div class="page-heading page-heading-simple">
+              <div><p class="eyebrow">SUIVI PÉDAGOGIQUE</p><h1>Travaux reçus</h1><p class="heading-subtitle">Retrouvez et validez les travaux transmis par vos enseignants.</p></div>
+              <button class="primary-button" data-open-modal><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Ajouter un travail</button>
+            </div>
+            <section class="panel work-panel">
+              <div class="work-toolbar">
+                <div class="filter-tabs" role="tablist" aria-label="Filtrer les travaux">
+                  <button class="filter-tab active" data-filter="Tous">Tous <span id="count-all">0</span></button>
+                  <button class="filter-tab" data-filter="À traiter">À traiter <span id="count-pending">0</span></button>
+                  <button class="filter-tab" data-filter="En cours">En cours</button>
+                  <button class="filter-tab" data-filter="Validé">Validés</button>
+                </div>
+                <label class="search-box">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg>
+                  <input id="work-search" type="search" placeholder="Rechercher un travail..." />
+                  <kbd>⌘ K</kbd>
+                </label>
+              </div>
+              <div class="work-table-wrap">
+                <table class="work-table">
+                  <thead><tr><th>TRAVAIL</th><th>ENSEIGNANT</th><th>CLASSE</th><th>DATE DE RÉCEPTION</th><th>STATUT</th><th></th></tr></thead>
+                  <tbody id="work-table-body"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="empty-state"><span>✦</span><strong>Aucun travail trouvé</strong><p>Essayez un autre filtre ou une autre recherche.</p></div>
+              <div class="table-footer"><span id="table-count"></span><span>Données enregistrées sur cet appareil</span></div>
+            </section>
+          </section>
+
+          <section class="page-view" id="page-enseignants">
+            <div class="page-heading page-heading-simple">
+              <div><p class="eyebrow">ÉQUIPE PÉDAGOGIQUE</p><h1>Vos enseignants</h1><p class="heading-subtitle">Un aperçu des 12 enseignants et des travaux qu’ils ont partagés.</p></div>
+            </div>
+            <div class="teacher-card-grid" id="teacher-grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="work-modal" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">ESPACE ADMINISTRATEUR</p><h2 id="modal-title">Ajouter un travail</h2><p>Enregistrez un travail reçu d’un enseignant.</p></div><button class="close-button" data-close-modal aria-label="Fermer">×</button></div>
+        <form id="work-form">
+          <label class="form-field">Nom du travail<input name="title" required maxlength="80" placeholder="Ex. Préparation de la dictée" /></label>
+          <div class="form-row">
+            <label class="form-field">Enseignant<select name="teacher" id="teacher-select" required></select></label>
+            <label class="form-field">Classe<select name="classroom" required><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>CP-CE1</option><option>CE2-CM1</option></select></label>
+          </div>
+          <div class="form-row">
+            <label class="form-field">Catégorie<select name="category" required><option>Préparation de cours</option><option>Évaluation</option><option>Compte rendu</option><option>Projet de classe</option><option>Autre document</option></select></label>
+            <label class="form-field">Date de réception<input name="date" type="date" required /></label>
+          </div>
+          <label class="form-field">Note <span class="optional">(facultatif)</span><textarea name="note" rows="3" maxlength="240" placeholder="Ajoutez un détail utile sur ce travail..."></textarea></label>
+          <div class="modal-footer"><button type="button" class="secondary-button" data-close-modal>Annuler</button><button type="submit" class="primary-button">Enregistrer le travail <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
